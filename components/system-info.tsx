@@ -1,6 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { ScrollArea } from "@/components/ui/scroll-area"
+import { Terminal, CheckCircle2, XCircle, CircleCheck, CircleAlert } from "lucide-react"
 
 interface SystemInfoProps {
   systemInfo: Record<string, any>
@@ -8,39 +9,87 @@ interface SystemInfoProps {
 
 export default function SystemInfo({ systemInfo }: SystemInfoProps) {
   const formatCommandOutput = (command: any) => {
-    if (!command || typeof command !== "object") return null
+  if (!command || typeof command !== "object") return null
 
-    return (
-      <div className="space-y-3">
-        <div className="flex items-center justify-between">
-          <code className="text-sm bg-muted px-2 py-1 rounded">{command.command}</code>
-          <Badge variant={command.success ? "default" : "destructive"}>{command.success ? "Success" : "Failed"}</Badge>
+  return (
+    <div className="space-y-4 bg-background rounded-lg border p-4 shadow-sm">
+      {/* Command header with status */}
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div className="flex items-center gap-2">
+          <Terminal className="h-4 w-4 text-muted-foreground" />
+          <code className="text-sm bg-muted px-3 py-1.5 rounded-md font-mono">
+            {command.command}
+          </code>
         </div>
-
-        {command.returncode !== undefined && (
-          <div className="text-sm">
-            <span className="font-medium">Return Code:</span> {command.returncode}
-          </div>
-        )}
-
-        {command.stdout && (
-          <div className="space-y-2">
-            <div className="font-medium text-sm">Output:</div>
-            <pre className="text-xs bg-muted p-3 rounded-lg overflow-x-auto whitespace-pre-wrap">{command.stdout}</pre>
-          </div>
-        )}
-
-        {command.stderr && (
-          <div className="space-y-2">
-            <div className="font-medium text-sm text-red-600">Error Output:</div>
-            <pre className="text-xs bg-red-50 border border-red-200 p-3 rounded-lg overflow-x-auto whitespace-pre-wrap">
-              {command.stderr}
-            </pre>
-          </div>
-        )}
+        <Badge
+          variant={command.success ? "default" : "destructive"}
+          className="h-6 px-3"
+        >
+          {command.success ? (
+            <>
+              <CheckCircle2 className="mr-1 h-3 w-3" />
+              Success
+            </>
+          ) : (
+            <>
+              <XCircle className="mr-1 h-3 w-3" />
+              Failed
+            </>
+          )}
+        </Badge>
       </div>
-    )
-  }
+
+      {/* Metadata section */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+        {command.returncode !== undefined && (
+          <div className="bg-muted/50 p-3 rounded-lg">
+            <div className="text-xs text-muted-foreground mb-1">RETURN CODE</div>
+            <div className="font-mono font-medium">
+              {command.returncode}
+            </div>
+          </div>
+        )}
+        <div className="bg-muted/50 p-3 rounded-lg">
+          <div className="text-xs text-muted-foreground mb-1">DURATION</div>
+          <div className="font-mono font-medium">
+            {command.duration ? `${command.duration}ms` : 'N/A'}
+          </div>
+        </div>
+        <div className="bg-muted/50 p-3 rounded-lg">
+          <div className="text-xs text-muted-foreground mb-1">TIMESTAMP</div>
+          <div className="font-mono font-medium">
+            {command.timestamp || new Date().toLocaleTimeString()}
+          </div>
+        </div>
+      </div>
+
+      {/* Output sections */}
+      {command.stdout && (
+        <div className="space-y-2">
+          <div className="flex items-center gap-1.5 font-medium text-sm text-green-700">
+            <CircleCheck className="h-4 w-4" />
+            Output
+          </div>
+          <pre className="text-xs bg-green-50/50 border border-green-200 p-3.5 rounded-lg overflow-x-auto whitespace-pre-wrap font-mono">
+            {command.stdout}
+          </pre>
+        </div>
+      )}
+
+      {command.stderr && (
+        <div className="space-y-2">
+          <div className="flex items-center gap-1.5 font-medium text-sm text-red-700">
+            <CircleAlert className="h-4 w-4" />
+            Error Output
+          </div>
+          <pre className="text-xs bg-red-50/50 border border-red-200 p-3.5 rounded-lg overflow-x-auto whitespace-pre-wrap font-mono">
+            {command.stderr}
+          </pre>
+        </div>
+      )}
+    </div>
+  )
+}
 
   const parseOSRelease = (stdout: string) => {
     const lines = stdout.split("\n").filter((line) => line.trim())
