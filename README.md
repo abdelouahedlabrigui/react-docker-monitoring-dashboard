@@ -107,6 +107,23 @@ The dashboard uses a tab-based navigation system with the following tabs:
 5. **Volumes**: Docker volumes overview
 6. **System**: System information
 
+### Containers
+
+![alt text](docker-monitoring-dashboard-apis/screenshots/docker-monitoring-dashboard-containers.png)
+
+### Details
+
+![alt text](docker-monitoring-dashboard-apis/screenshots/docker-monitoring-dashboard-overview.png)
+
+### Images
+
+![alt text](docker-monitoring-dashboard-apis/screenshots/docker-monitoring-dashboard-images.png)
+
+### Volumes
+
+![alt text](docker-monitoring-dashboard-apis/screenshots/docker-monitoring-dashboard-volumes.png)
+
+
 ## Styling
 
 The dashboard uses a responsive grid layout with Tailwind CSS classes for styling. Key layout classes include:
